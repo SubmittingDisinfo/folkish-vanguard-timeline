@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Folkish Vanguard Timeline</title>
+
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:40px;
+}
+
+h1{
+text-align:center;
+}
+
+#timeline{
+width:100%;
+height:600px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Active Club → Folkish Vanguard Timeline</h1>
+
+<div id="timeline"></div>
+
+<script>
+
+var data = [
+{
+x: [
+"2023-03",
+"2023-07",
+"2023-10",
+"2024-01",
+"2024-04",
+"2024-11",
+"2025-11"
+],
+
+y: [
+"Sons of Hengist Telegram",
+"Southern Saxon Telegram",
+"Southern Saxon ideology post",
+"Folkish Observer X account",
+"SouthernSaxonAC X account",
+"SaxonDawnFVA X account",
+"Folkish Vanguard Network Launch"
+],
+
+mode: "markers+text",
+
+textposition:"top center",
+
+marker:{
+size:14
+}
+
+}
+];
+
+var layout = {
+
+title:"Development of Folkish Vanguard Network",
+
+xaxis:{
+title:"Timeline"
+},
+
+yaxis:{
+title:"Event"
+}
+
+};
+
+Plotly.newPlot('timeline', data, layout);
+
+</script>
+
+</body>
+</html>
