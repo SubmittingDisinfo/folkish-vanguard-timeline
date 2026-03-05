@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Active Club → Folkish Vanguard Timeline</title>
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --panel:#111318;
+      --panel2:#0f1116;
+      --text:#e9eef6;
+      --muted:#9aa3b2;
+      --line:#2a2f3a;
+      --chip:#1b2030;
+      --chipLine:#30374a;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+
+      /* platform colors */
+      --c-web:#7dd3fc;
+      --c-x:#a78bfa;
+      --c-tg:#34d399;
+
+      /* phase colors */
+      --p-ac:#f59e0b;
+      --p-trans:#60a5fa;
+      --p-vg:#f472b6;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(124,58,237,.18), transparent),
+                  radial-gradient(900px 500px at 70% 20%, rgba(16,185,129,.14), transparent),
+                  radial-gradient(900px 500px at 40% 80%, rgba(59,130,246,.12), transparent),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .wrap{ max-width: 1050px; margin: 0 auto; padding: 18px 14px 34px; }
+
+    header{
+      padding: 18px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    h1{ margin: 0 0 6px; font-size: 18px; letter-spacing: .2px; }
+    .sub{ color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .sub a{ color: #c7d2fe; text-decoration: none; border-bottom: 1px dotted rgba(199,210,254,.5); }
+    .sub a:hover{ opacity: .9; }
+
+    .controls{
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .label{ font-size: 12px; color: var(--muted); margin-right: 6px; }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.10);
+      cursor: pointer;
+      user-select:none;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .chip input{ accent-color: #fff; }
+    .chip .dot{
+      width:10px; height:10px; border-radius: 50%;
+      background: #fff;
+      opacity: .95;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.10) inset;
+    }
+    .dot.web{ background: var(--c-web); }
+    .dot.x{ background: var(--c-x); }
+    .dot.tg{ background: var(--c-tg); }
+
+    .dot.ac{ background: var(--p-ac); }
+    .dot.trans{ background: var(--p-trans); }
+    .dot.vg{ background: var(--p-vg); }
+
+    .search{
+      display:flex; gap:10px; align-items:center;
+    }
+    input[type="text"]{
+      width:100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline: none;
+      font-size: 13px;
+    }
+    input[type="text"]::placeholder{ color: rgba(154,163,178,.8); }
+
+    .stats{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      padding: 2px 6px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+      color: rgba(233,238,246,.9);
+    }
+
+    .timeline{
+      margin-top: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 6px 10px 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .axis{
+      display:flex;
+      justify-content: space-between;
+      color: rgba(154,163,178,.85);
+      font-size: 11px;
+      padding: 8px 6px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .list{ list-style:none; margin:0; padding: 4px 0 0; }
+    .event{
+      display:grid;
+      grid-template-columns: 105px 1fr;
+      gap: 12px;
+      padding: 10px 6px;
+      border-bottom: 1px dashed rgba(255,255,255,.10);
+    }
+    .event:last-child{ border-bottom:none; }
+
+    .date{
+      font-variant-numeric: tabular-nums;
+      color: rgba(233,238,246,.88);
+      font-size: 12px;
+      padding-top: 2px;
+    }
+    .card{
+      background: rgba(0,0,0,.20);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 10px 10px 10px;
+      position: relative;
+    }
+
+    .top{
+      display:flex;
+      justify-content: space-between;
+      align-items:flex-start;
+      gap: 10px;
+    }
+    .title{
+      margin:0;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .1px;
+      line-height: 1.25;
+    }
+    .badges{
+      display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .badge{
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color: rgba(233,238,246,.92);
+      display:inline-flex;
+      align-items:center;
+      gap: 6px;
+    }
+    .badge .dot{ width: 8px; height:8px; }
+
+    .desc{
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: rgba(233,238,246,.84);
+      line-height: 1.35;
+    }
+    .links{
+      margin-top: 8px;
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .link{
+      font-size: 12px;
+      text-decoration:none;
+      color: #c7d2fe;
+      border: 1px solid rgba(199,210,254,.25);
+      background: rgba(199,210,254,.08);
+      padding: 6px 8px;
+      border-radius: 10px;
+    }
+    .link:hover{ opacity:.92; }
+
+    .empty{
+      padding: 18px 10px 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer{
+      margin-top: 10px;
+      color: rgba(154,163,178,.9);
+      font-size: 12px;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 720px){
+      .controls{ grid-template-columns: 1fr; }
+      .event{ grid-template-columns: 88px 1fr; }
+      header{ padding: 16px 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <h1>Active Club → Folkish Vanguard: Digital Infrastructure Timeline</h1>
+      <div class="sub">
+        Designed for Substack embedding. Filter by platform and phase, search by keyword, and attach source links per event.
+      </div>
+
+      <div class="controls">
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px;">
+            <span class="label">Platform</span>
+            <label class="chip"><input type="checkbox" value="WEB" checked><span class="dot web"></span>Web / Domains</label>
+            <label class="chip"><input type="checkbox" value="X" checked><span class="dot x"></span>X</label>
+            <label class="chip"><input type="checkbox" value="TG" checked><span class="dot tg"></span>Telegram</label>
+          </div>
+
+          <div class="row">
+            <span class="label">Phase</span>
+            <label class="chip"><input type="checkbox" value="AC" checked><span class="dot ac"></span>Active Club</label>
+            <label class="chip"><input type="checkbox" value="TRANSITION" checked><span class="dot trans"></span>Transition</label>
+            <label class="chip"><input type="checkbox" value="VANGUARD" checked><span class="dot vg"></span>Vanguard</label>
+          </div>
+
+          <div class="stats" id="stats"></div>
+        </div>
+
+        <div class="panel">
+          <div class="search">
+            <input id="q" type="text" placeholder="Search events (e.g., 'Saxon Dawn', 'registered', 'verified', 'not beholden')…" />
+          </div>
+          <div class="stats">
+            Tip: press <span class="kbd">Esc</span> to clear search.
+            Data is editable at the top of the file in the <span class="kbd">events</span> array.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="timeline" aria-label="Timeline">
+      <div class="axis" id="axis">
+        <span>Earlier</span>
+        <span>Later</span>
+      </div>
+      <ul class="list" id="list"></ul>
+      <div class="footer" id="footer"></div>
+    </section>
+
+  </div>
+
+<script>
+/*
+  ============================
+  EDIT DATA HERE (only)
+  ============================
+
+  Fields:
+  - date: "YYYY-MM-DD" (or "YYYY-MM" or "YYYY")
+  - sort: ISO-like date used for sorting when date is partial (recommended)
+  - platform: "WEB" | "X" | "TG"
+  - phase: "AC" | "TRANSITION" | "VANGUARD"
+  - title: short title
+  - description: 1–2 lines max
+  - tags: array of keywords (used by search)
+  - sources: array of {label, url} (optional)
+
+  Note: For Substack, interactive JS won't run directly in-post, so host on GitHub Pages and embed via iframe.
+*/
+
+const events = [
+  {
+    date: "2021-08-04",
+    sort: "2021-08-04",
+    platform: "WEB",
+    phase: "AC",
+    title: "folkishresistance.org registered",
+    description: "Early domain infrastructure predating later Vanguard branding (DreamHost registrar + Cloudflare NS per your WHOIS).",
+    tags: ["folkish resistance", "domain", "dreamhost", "cloudflare", "2021"],
+    sources: []
+  },
+  {
+    date: "2024-01",
+    sort: "2024-01-01",
+    platform: "X",
+    phase: "TRANSITION",
+    title: "@FolkishObserver created (X)",
+    description: "Account metadata: joined Jan 2024; US; iOS app connection; later verified Feb 2026 (per your notes).",
+    tags: ["folkish observer", "x", "twitter", "joined", "jan 2024", "ios"],
+    sources: []
+  },
+  {
+    date: "2024-01-01",
+    sort: "2024-01-01",
+    platform: "TG",
+    phase: "TRANSITION",
+    title: "FRM: “not beholden to a single entity” announcement",
+    description: "Messaging frames becoming a political vanguard and not beholden to a single entity (from your Telegram logs).",
+    tags: ["frm", "folkish resistance movement", "not beholden", "vanguard", "announcement"],
+    sources: []
+  },
+  {
+    date: "2024-04",
+    sort: "2024-04-01",
+    platform: "X",
+    phase: "TRANSITION",
+    title: "@SouthernSaxonAC created (X)",
+    description: "Joined Apr 2024; US; web; 1 username change; last on Apr 2024. AC-branded handle suggests overlap period.",
+    tags: ["southern saxon", "ac", "x", "joined", "april 2024"],
+    sources: []
+  },
+  {
+    date: "2024-04",
+    sort: "2024-04-01",
+    platform: "X",
+    phase: "TRANSITION",
+    title: "@SonsOfHengist created (X)",
+    description: "Joined Apr 2024; US; web; 1 username change; last on Apr 2024. Clustered creation with other nodes suggests coordination.",
+    tags: ["sons of hengist", "x", "joined", "april 2024", "midwest"],
+    sources: []
+  },
+  {
+    date: "2024-07-13",
+    sort: "2024-07-13",
+    platform: "WEB",
+    phase: "TRANSITION",
+    title: "folkishobserver.com registered",
+    description: "Domain registered July 2024 (DreamHost + Proxy Protection per your WHOIS). Institutionalizes the media layer.",
+    tags: ["folkishobserver.com", "domain", "dreamhost", "proxy protection", "2024"],
+    sources: []
+  },
+  {
+    date: "2024-11",
+    sort: "2024-11-01",
+    platform: "X",
+    phase: "VANGUARD",
+    title: "@SaxonDawnFVA created (X)",
+    description: "Joined Nov 2024; US; web; 3 username changes; last Feb 2026. Vanguard-branded regional identity appears.",
+    tags: ["saxon dawn", "fva", "x", "joined", "nov 2024", "rebrand"],
+    sources: []
+  },
+  {
+    date: "2025-08-09",
+    sort: "2025-08-09",
+    platform: "WEB",
+    phase: "VANGUARD",
+    title: "folkishvanguard.org registered",
+    description: "Domain registered Aug 2025 (DreamHost registrar; Cloudflare NS per your WHOIS). Central routing hub.",
+    tags: ["folkishvanguard.org", "domain", "dreamhost", "cloudflare", "2025"],
+    sources: []
+  },
+  {
+    date: "2025-11",
+    sort: "2025-11-01",
+    platform: "X",
+    phase: "VANGUARD",
+    title: "@FolkishVanguard created (X)",
+    description: "Joined Nov 2025; US; web; 1 username change; later verified Feb 2026. Central brand account appears late.",
+    tags: ["folkish vanguard", "x", "joined", "nov 2025", "central"],
+    sources: []
+  },
+  {
+    date: "2026-02",
+    sort: "2026-02-01",
+    platform: "X",
+    phase: "VANGUARD",
+    title: "@FolkishVanguard verified",
+    description: "Verification status added Feb 2026 (per your notes). Suggests legitimacy/visibility push.",
+    tags: ["verified", "verification", "x", "feb 2026"],
+    sources: []
+  }
+];
+
+// ============================
+// Rendering + filtering logic
+// ============================
+
+const listEl = document.getElementById("list");
+const statsEl = document.getElementById("stats");
+const footerEl = document.getElementById("footer");
+const qEl = document.getElementById("q");
+const axisEl = document.getElementById("axis");
+
+function byId(id){ return document.getElementById(id); }
+
+function getEnabledValues(selector){
+  return new Set([...document.querySelectorAll(selector)]
+    .filter(cb => cb.checked)
+    .map(cb => cb.value));
+}
+
+function platformDotClass(p){
+  if(p === "WEB") return "web";
+  if(p === "X") return "x";
+  return "tg";
+}
+
+function phaseDotClass(ph){
+  if(ph === "AC") return "ac";
+  if(ph === "TRANSITION") return "trans";
+  return "vg";
+}
+
+function labelPlatform(p){
+  if(p === "WEB") return "WEB";
+  if(p === "X") return "X";
+  return "TG";
+}
+
+function labelPhase(ph){
+  if(ph === "AC") return "Active Club";
+  if(ph === "TRANSITION") return "Transition";
+  return "Vanguard";
+}
+
+function normalize(s){
+  return (s || "").toLowerCase().trim();
+}
+
+function matchesSearch(ev, query){
+  if(!query) return true;
+  const hay = [
+    ev.date, ev.title, ev.description,
+    ...(ev.tags || [])
+  ].map(normalize).join(" | ");
+  return hay.includes(query);
+}
+
+function render(){
+  const enabledPlatforms = getEnabledValues('.controls input[type="checkbox"][value="WEB"], .controls input[type="checkbox"][value="X"], .controls input[type="checkbox"][value="TG"]');
+  const enabledPhases = getEnabledValues('.controls input[type="checkbox"][value="AC"], .controls input[type="checkbox"][value="TRANSITION"], .controls input[type="checkbox"][value="VANGUARD"]');
+  const query = normalize(qEl.value);
+
+  const filtered = events
+    .filter(ev => enabledPlatforms.has(ev.platform))
+    .filter(ev => enabledPhases.has(ev.phase))
+    .filter(ev => matchesSearch(ev, query))
+    .slice()
+    .sort((a,b) => (a.sort > b.sort ? 1 : -1));
+
+  listEl.innerHTML = "";
+
+  if(filtered.length === 0){
+    listEl.innerHTML = `<li class="empty">No events match your filters. Try enabling more phases/platforms or clearing search.</li>`;
+  } else {
+    for(const ev of filtered){
+      const srcLinks = (ev.sources || []).map(s => {
+        const safeUrl = (s.url || "").replace(/"/g, "&quot;");
+        const safeLabel = (s.label || "Source").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        return `<a class="link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeLabel}</a>`;
+      }).join("");
+
+      const linksBlock = srcLinks ? `<div class="links">${srcLinks}</div>` : "";
+
+      const li = document.createElement("li");
+      li.className = "event";
+      li.innerHTML = `
+        <div class="date">${ev.date}</div>
+        <div class="card">
+          <div class="top">
+            <h3 class="title">${ev.title}</h3>
+            <div class="badges">
+              <span class="badge" title="Platform">
+                <span class="dot ${platformDotClass(ev.platform)}"></span>${labelPlatform(ev.platform)}
+              </span>
+              <span class="badge" title="Phase">
+                <span class="dot ${phaseDotClass(ev.phase)}"></span>${labelPhase(ev.phase)}
+              </span>
+            </div>
+          </div>
+          <div class="desc">${ev.description}</div>
+          ${linksBlock}
+        </div>
+      `;
+      listEl.appendChild(li);
+    }
+  }
+
+  const total = events.length;
+  const shown = filtered.length;
+
+  // Date range on current filtered set
+  let range = "";
+  if(shown > 0){
+    const first = filtered[0].date;
+    const last = filtered[filtered.length - 1].date;
+    range = ` • Range: ${first} → ${last}`;
+  }
+
+  statsEl.textContent = `Showing ${shown} of ${total} events${range}`;
+
+  // Axis hints reflect current range
+  axisEl.innerHTML = `<span>Earlier</span><span>Later</span>`;
+
+  footerEl.textContent = "Embed tip: Host this on GitHub Pages and add it to Substack via an iframe.";
+}
+
+// Clear search on Esc
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape"){
+    qEl.value = "";
+    render();
+  }
+});
+
+document.querySelectorAll(".controls input[type='checkbox']").forEach(cb => {
+  cb.addEventListener("change", render);
+});
+qEl.addEventListener("input", render);
+
+// Initial render
+render();
+</script>
+</body>
+</html>
